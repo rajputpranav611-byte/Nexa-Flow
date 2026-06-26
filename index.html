@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaFlow AI — Power Your Future with AI</title>
+<meta name="description" content="NexaFlow AI — Deploy custom enterprise agents and automate complex workflows at scale.">
+<meta property="og:title" content="NexaFlow AI — Power your future with AI">
+<meta property="og:description" content="Advanced AI data automation platform for enterprise teams.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NexaFlow AI — Power your future with AI">
+<meta name="twitter:description" content="Advanced AI data automation platform for enterprise teams.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nexaflow.ai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════
+   RESET & VARIABLES
+   ════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-dark:#0a0a0a;
+  --bg-light:#f0efeb;
+  --text-white:#ffffff;
+  --text-muted:rgba(255,255,255,0.55);
+  --text-dark:#0a0a0a;
+  --text-gray:#4a4a4a;
+  --accent:#FFC801;
+  --accent-2:#FF9932;
+  --border-dark:rgba(255,255,255,0.08);
+  --border-light:rgba(0,0,0,0.08);
+  --font-heading:'JetBrains Mono',monospace;
+  --font-body:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font-body);background:var(--bg-dark);color:var(--text-white);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul,ol{list-style:none}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);font-weight:500;line-height:1.05}
+
+/* ════════════════════════════════════
+   GLOBAL GRID LINES (fixed behind all)
+   ════════════════════════════════════ */
+.grid-lines{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grid-lines span{position:absolute;top:0;bottom:0;width:1px;background:var(--border-dark)}
+.grid-lines span:nth-child(1){left:25%}
+.grid-lines span:nth-child(2){left:50%}
+.grid-lines span:nth-child(3){left:75%}
+.grid-lines span:nth-child(4){right:0}
+
+/* ════════════════════════════════════
+   LAYOUT
+   ════════════════════════════════════ */
+.container{max-width:1320px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+.section-pad{padding:120px 0}
+@media(max-width:768px){.container{padding:0 20px}.section-pad{padding:80px 0}}
+
+/* Section label */
+.section-label{font-family:var(--font-body);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;opacity:0.5;margin-bottom:40px;display:flex;align-items:center;gap:8px}
+.section-label::before{content:"▓▓";font-size:9px;letter-spacing:0}
+.section-label.dark{color:var(--text-dark)}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 400ms ease-out,transform 400ms ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Outline button */
+.btn-outline{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border:1px solid rgba(255,255,255,0.35);border-radius:6px;background:transparent;color:var(--text-white);font-family:var(--font-heading);font-size:13px;font-weight:500;letter-spacing:0.03em;transition:background 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.btn-outline:hover{background:var(--text-white);color:var(--bg-dark);border-color:var(--text-white)}
+.btn-outline svg{width:16px;height:16px}
+.btn-outline--dark{border-color:rgba(0,0,0,0.25);color:var(--text-dark)}
+.btn-outline--dark:hover{background:var(--text-dark);color:var(--bg-light);border-color:var(--text-dark)}
+
+/* ════════════════════════════════════
+   KEYFRAMES
+   ════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes tickerSlide{0%{opacity:0;transform:translateY(30px)}15%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes rotateSphere{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ════════════════════════════════════
+   NAVBAR
+   ════════════════════════════════════ */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border-dark);height:60px}
+.navbar-inner{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:1320px;margin:0 auto;padding:0 32px}
+.navbar-logo{display:flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:16px;font-weight:500;color:var(--text-white)}
+.navbar-logo svg{width:20px;height:20px}
+.navbar-hamburger{display:flex;flex-direction:column;gap:5px;padding:4px;cursor:pointer;background:none;border:none}
+.navbar-hamburger span{display:block;width:22px;height:1.5px;background:var(--text-white);border-radius:1px;transition:transform 180ms ease-out}
+
+/* ════════════════════════════════════
+   HERO
+   ════════════════════════════════════ */
+.hero{min-height:100vh;background:var(--bg-dark);position:relative;display:flex;flex-direction:column;justify-content:center;padding:100px 0 80px;overflow:hidden}
+.hero-content{max-width:1320px;margin:0 auto;padding:0 32px;width:100%;position:relative;z-index:2}
+.hero-clients{position:absolute;top:120px;right:32px;display:flex;gap:28px;align-items:center;z-index:3}
+.hero-clients span{font-family:var(--font-body);font-size:13px;color:var(--text-white);opacity:0.45;letter-spacing:0.02em}
+@media(max-width:900px){.hero-clients{display:none}}
+
+/* Ticker */
+.hero-ticker{position:absolute;top:18%;right:10%;z-index:1;display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+.hero-ticker-item{font-family:var(--font-body);font-size:28px;color:var(--text-white);opacity:0;animation:tickerSlide 1.2s ease-in-out both;white-space:nowrap}
+.hero-ticker-item:nth-child(1){animation-delay:0s}
+.hero-ticker-item:nth-child(2){animation-delay:0.6s}
+.hero-ticker-item:nth-child(3){animation-delay:1.2s}
+.hero-ticker-item:nth-child(4){animation-delay:1.8s}
+@media(max-width:900px){.hero-ticker{position:relative;top:auto;right:auto;align-items:flex-start;margin-bottom:40px}.hero-ticker-item{font-size:20px}}
+
+.hero h1{font-size:clamp(52px,7vw,96px);color:var(--text-white);max-width:700px;margin-bottom:28px;animation:fadeUp 350ms ease-out 0ms both}
+.hero p{font-size:15px;line-height:1.65;color:var(--text-muted);max-width:420px;margin-bottom:36px;animation:fadeUp 350ms ease-out 100ms both}
+.hero .btn-outline{animation:fadeUp 350ms ease-out 200ms both}
+
+/* Hero tool row */
+.hero-tools{display:flex;gap:16px;position:absolute;bottom:60px;left:50%;transform:translateX(-50%);z-index:3}
+.hero-tool{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;transition:background 180ms ease-out,border-color 180ms ease-out}
+.hero-tool:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.3)}
+.hero-tool svg{width:18px;height:18px;color:var(--text-white);opacity:0.7}
+@media(max-width:768px){.hero-tools{position:relative;bottom:auto;left:auto;transform:none;margin-top:48px}}
+
+/* ════════════════════════════════════
+   SERVICES 4-COL
+   ════════════════════════════════════ */
+.services{background:var(--bg-dark);border-top:1px solid var(--border-dark)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.service-card{padding:48px 28px;border-right:1px solid var(--border-dark);position:relative}
+.service-card:last-child{border-right:none}
+.service-card-icon{width:120px;height:120px;margin-bottom:40px;opacity:0.85}
+.service-card-icon svg{width:100%;height:100%}
+.service-card h3{font-family:var(--font-heading);font-size:20px;font-weight:500;color:var(--text-white);margin-bottom:12px}
+.service-card p{font-family:var(--font-body);font-size:14px;color:var(--text-muted);line-height:1.65;max-width:260px}
+@media(max-width:1000px){.services-grid{grid-template-columns:repeat(2,1fr)}.service-card:nth-child(2){border-right:none}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr}.service-card{border-right:none;border-bottom:1px solid var(--border-dark)}}
+
+/* ════════════════════════════════════
+   STATISTICS
+   ════════════════════════════════════ */
+.statistics{background:var(--bg-dark);border-top:1px solid var(--border-dark)}
+.statistics-text{font-family:var(--font-heading);font-size:clamp(20px,3vw,28px);color:var(--text-white);line-height:1.45;max-width:680px;margin-bottom:36px;font-weight:400}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:72px;padding-top:48px;border-top:1px solid var(--border-dark)}
+.stat-item .stat-number{font-family:var(--font-heading);font-size:clamp(40px,5vw,56px);font-weight:500;color:var(--text-white);line-height:1}
+.stat-item .stat-label{font-family:var(--font-body);font-size:13px;color:var(--text-muted);margin-top:8px}
+@media(max-width:768px){.stats-row{grid-template-columns:repeat(2,1fr);gap:40px}}
+
+/* ════════════════════════════════════
+   CASE STUDIES (light)
+   ════════════════════════════════════ */
+.case-studies{background:var(--bg-light);color:var(--text-dark)}
+.case-studies h2{font-size:clamp(36px,5vw,64px);color:var(--text-dark);margin-bottom:16px}
+.case-studies-sub{font-family:var(--font-body);font-size:16px;color:var(--text-gray);margin-bottom:56px;max-width:500px}
+.case-row{display:grid;grid-template-columns:25% 15% 1fr 10%;align-items:center;padding:32px 0;border-top:1px solid var(--border-light);transition:background 180ms ease-out;cursor:pointer}
+.case-row:hover{background:rgba(0,0,0,0.03)}
+.case-thumb{width:100%;aspect-ratio:4/3;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:18px;color:#fff;font-weight:600;overflow:hidden;position:relative}
+.case-thumb.cigna{background:linear-gradient(135deg,#1a5276,#2e86c1);font-size:15px}
+.case-thumb.aetna{background:linear-gradient(135deg,#7b3fa0,#1a3a7a)}
+.case-thumb.anthem{background:linear-gradient(135deg,#cc4400,#8b1a00)}
+.case-date{font-family:var(--font-body);font-size:13px;color:var(--text-gray);opacity:0.6}
+.case-info h3{font-family:var(--font-heading);font-size:20px;font-weight:500;color:var(--text-dark);margin-bottom:8px}
+.case-info p{font-family:var(--font-heading);font-size:14px;color:var(--text-gray);line-height:1.65;max-width:440px}
+.case-arrow{font-family:var(--font-heading);font-size:18px;color:var(--text-dark);opacity:0.4;text-align:right;transition:opacity 180ms ease-out}
+.case-row:hover .case-arrow{opacity:0.8}
+.case-more{margin-top:48px}
+@media(max-width:800px){.case-row{grid-template-columns:1fr;gap:16px}.case-thumb{max-width:200px}.case-arrow{text-align:left}}
+
+/* ════════════════════════════════════
+   PRODUCT DEMO
+   ════════════════════════════════════ */
+.product-demo{background:var(--bg-dark);position:relative;overflow:hidden}
+.product-demo h2{font-size:clamp(36px,5vw,64px);color:var(--text-white);margin-bottom:16px}
+.product-demo-sub{font-family:var(--font-body);font-size:15px;color:var(--text-muted);max-width:480px;margin-bottom:56px}
+.demo-layout{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:center;margin-bottom:80px}
+@media(max-width:900px){.demo-layout{grid-template-columns:1fr;gap:32px}}
+
+/* Sidebar mockup */
+.demo-sidebar{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px;min-height:400px;display:flex;flex-direction:column}
+.demo-tabs{display:flex;gap:2px;margin-bottom:24px}
+.demo-tab{padding:8px 16px;font-family:var(--font-heading);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);border-radius:6px;transition:all 180ms ease-out}
+.demo-tab.active{background:rgba(255,255,255,0.08);color:var(--text-white)}
+.demo-icon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:auto;padding:16px 0}
+.demo-icon-cell{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;transition:border-color 180ms ease-out}
+.demo-icon-cell:hover{border-color:rgba(255,255,255,0.25)}
+.demo-icon-cell svg{width:20px;height:20px;color:var(--text-muted)}
+.demo-input{margin-top:24px;padding:12px 16px;border:1px solid rgba(255,255,255,0.1);border-radius:8px;background:transparent;font-family:var(--font-body);font-size:13px;color:var(--text-muted);width:100%}
+
+/* Sphere */
+.demo-sphere-wrap{display:flex;align-items:center;justify-content:center;min-height:360px}
+.demo-sphere{width:300px;height:300px;animation:rotateSphere 12s linear infinite}
+.demo-sphere svg{width:100%;height:100%}
+@media(max-width:600px){.demo-sphere{width:200px;height:200px}}
+
+/* Demo features grid */
+.demo-features{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border-dark)}
+.demo-feature{padding:40px 24px;border-right:1px solid var(--border-dark)}
+.demo-feature:last-child{border-right:none}
+.demo-feature-icon{width:48px;height:48px;margin-bottom:20px;opacity:0.8}
+.demo-feature-icon svg{width:100%;height:100%}
+.demo-feature h4{font-family:var(--font-heading);font-size:16px;font-weight:500;color:var(--text-white);margin-bottom:8px}
+.demo-feature p{font-family:var(--font-body);font-size:13px;color:var(--text-muted);line-height:1.6}
+@media(max-width:900px){.demo-features{grid-template-columns:repeat(2,1fr)}.demo-feature:nth-child(2){border-right:none}}
+@media(max-width:600px){.demo-features{grid-template-columns:1fr}.demo-feature{border-right:none;border-bottom:1px solid var(--border-dark)}}
+
+/* ════════════════════════════════════
+   BUILT FOR LONG TERM (split)
+   ════════════════════════════════════ */
+.long-term{display:grid;grid-template-columns:40% 60%;min-height:600px}
+.long-term-canvas-wrap{position:relative;background:var(--bg-dark);overflow:hidden}
+.long-term-canvas-wrap canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.long-term-content{background:var(--bg-light);padding:80px 56px;display:flex;flex-direction:column;justify-content:center}
+.long-term-content h2{font-size:clamp(32px,4vw,52px);color:var(--text-dark);margin-bottom:20px}
+.long-term-content>p{font-family:var(--font-body);font-size:15px;color:var(--text-gray);max-width:440px;margin-bottom:48px;line-height:1.7}
+.lt-features{display:flex;flex-direction:column;gap:36px}
+.lt-feature{display:flex;gap:20px;align-items:flex-start}
+.lt-feature-icon{width:48px;height:48px;border-radius:12px;background:var(--text-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lt-feature-icon svg{width:22px;height:22px;color:var(--accent)}
+.lt-feature-text h4{font-family:var(--font-heading);font-size:16px;font-weight:500;color:var(--text-dark);margin-bottom:6px}
+.lt-feature-text p{font-family:var(--font-body);font-size:14px;color:var(--text-gray);line-height:1.6}
+@media(max-width:768px){.long-term{grid-template-columns:1fr}.long-term-canvas-wrap{min-height:300px}.long-term-content{padding:48px 24px}}
+
+/* ════════════════════════════════════
+   INTEGRATIONS
+   ════════════════════════════════════ */
+.integrations{background:var(--bg-dark);border-top:1px solid var(--border-dark)}
+.integrations-text{font-family:var(--font-heading);font-size:clamp(24px,4vw,36px);color:var(--text-white);max-width:700px;margin-bottom:64px;line-height:1.35;font-weight:400}
+.integrations-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border-dark)}
+.int-cell{display:flex;align-items:center;justify-content:center;height:88px;border-right:1px solid var(--border-dark);border-bottom:1px solid var(--border-dark);font-family:var(--font-heading);font-size:16px;color:var(--text-white);opacity:0.5;transition:opacity 150ms ease-out;cursor:default;letter-spacing:0.02em}
+.int-cell:nth-child(4n){border-right:none}
+.int-cell:nth-child(n+9){border-bottom:none}
+.int-cell:hover{opacity:1}
+@media(max-width:600px){.integrations-grid{grid-template-columns:repeat(2,1fr)}.int-cell:nth-child(2n){border-right:none}.int-cell:nth-child(n+9){border-bottom:1px solid var(--border-dark)}.int-cell:nth-child(n+11){border-bottom:none}}
+
+/* ════════════════════════════════════
+   PRICING
+   ════════════════════════════════════ */
+.pricing{background:var(--bg-dark);border-top:1px solid var(--border-dark)}
+.pricing h2{font-size:clamp(36px,5vw,56px);color:var(--text-white);margin-bottom:48px}
+.pricing-controls{display:flex;align-items:center;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.billing-toggle{display:flex;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden;border:1px solid var(--border-dark)}
+.billing-btn{padding:10px 22px;font-family:var(--font-heading);font-size:12px;letter-spacing:0.04em;color:var(--text-muted);transition:all 180ms ease-out;border:none;background:none;cursor:pointer;position:relative}
+.billing-btn.active{background:var(--text-white);color:var(--bg-dark)}
+.billing-btn .save-badge{display:inline-block;margin-left:6px;font-size:10px;color:var(--accent);font-weight:600}
+.currency-select{padding:10px 16px;border:1px solid var(--border-dark);border-radius:8px;background:transparent;color:var(--text-white);font-family:var(--font-heading);font-size:12px;letter-spacing:0.04em;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%23fff' viewBox='0 0 24 24'%3E%3Cpath d='M19.5 8.25l-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.currency-select option{background:var(--bg-dark);color:var(--text-white)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.pricing-card{padding:40px 32px;border:1px solid rgba(255,255,255,0.1);border-radius:0;position:relative;transition:border-color 180ms ease-out}
+.pricing-card:first-child{border-radius:12px 0 0 12px}
+.pricing-card:last-child{border-radius:0 12px 12px 0}
+.pricing-card + .pricing-card{border-left:none}
+.pricing-card.featured{border-color:var(--accent)}
+.pricing-card.featured::before{content:"POPULAR";position:absolute;top:-12px;left:32px;font-family:var(--font-heading);font-size:10px;letter-spacing:0.12em;background:var(--accent);color:var(--bg-dark);padding:3px 12px;border-radius:4px;font-weight:600}
+.pricing-tier{font-family:var(--font-heading);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px}
+.pricing-amount{display:flex;align-items:baseline;gap:2px;margin-bottom:4px}
+.pricing-symbol{font-family:var(--font-heading);font-size:18px;color:var(--text-muted)}
+.price-val{font-family:var(--font-heading);font-size:48px;font-weight:600;color:var(--text-white);line-height:1}
+.pricing-period{font-family:var(--font-body);font-size:13px;color:var(--text-muted);margin-bottom:28px}
+.pricing-features{margin-bottom:32px}
+.pricing-features li{font-family:var(--font-body);font-size:14px;color:var(--text-muted);padding:7px 0;display:flex;align-items:center;gap:8px}
+.pricing-features li::before{content:"✓";font-size:12px;color:var(--accent);font-weight:700}
+.pricing-cta{width:100%;padding:13px;border-radius:8px;font-family:var(--font-heading);font-size:13px;font-weight:500;letter-spacing:0.03em;transition:all 180ms ease-out;text-align:center}
+.pricing-cta-outline{background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--text-white)}
+.pricing-cta-outline:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.35)}
+.pricing-cta-primary{background:var(--accent);border:1px solid var(--accent);color:var(--bg-dark)}
+.pricing-cta-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+@media(max-width:800px){.pricing-grid{grid-template-columns:1fr;max-width:400px}.pricing-card,.pricing-card:first-child,.pricing-card:last-child{border-radius:12px;border:1px solid rgba(255,255,255,0.1)}.pricing-card + .pricing-card{border-left:1px solid rgba(255,255,255,0.1);margin-top:16px}.pricing-card.featured{border-color:var(--accent)}}
+
+/* ════════════════════════════════════
+   BENTO / ACCORDION
+   ════════════════════════════════════ */
+.bento-section{background:var(--bg-dark);border-top:1px solid var(--border-dark)}
+.bento-section h2{font-size:clamp(36px,5vw,56px);color:var(--text-white);margin-bottom:48px}
+.bento-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bento-card{background:rgba(255,255,255,0.04);border:1px solid var(--border-dark);border-radius:12px;padding:32px;transition:border-color 180ms ease-out,background 180ms ease-out}
+.bento-card:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.07)}
+.bento-card-icon{width:32px;height:32px;margin-bottom:20px;color:var(--text-white)}
+.bento-card-icon svg{width:100%;height:100%}
+.bento-card h3{font-family:var(--font-heading);font-size:18px;font-weight:500;color:var(--text-white);margin-bottom:10px}
+.bento-card p{font-family:var(--font-body);font-size:14px;color:var(--text-muted);line-height:1.6}
+
+/* Accordion (mobile) */
+.accordion{display:none}
+.accordion-item{border-bottom:1px solid var(--border-dark)}
+.accordion-header{display:flex;align-items:center;justify-content:space-between;width:100%;padding:20px 0;font-family:var(--font-heading);font-size:16px;font-weight:500;color:var(--text-white);background:none;border:none;cursor:pointer;text-align:left}
+.accordion-header-left{display:flex;align-items:center;gap:12px}
+.accordion-header-left svg{width:20px;height:20px;color:var(--text-muted)}
+.accordion-chevron{transition:transform 350ms ease-in-out;color:var(--text-muted)}
+.accordion-chevron svg{width:20px;height:20px}
+.accordion-item.open .accordion-chevron{transform:rotate(180deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height 350ms ease-in-out}
+.accordion-item.open .accordion-body{max-height:200px}
+.accordion-body-inner{padding:0 0 20px 32px;font-family:var(--font-body);font-size:14px;color:var(--text-muted);line-height:1.65}
+
+@media(max-width:767px){.bento-grid{display:none}.accordion{display:block}}
+
+/* ════════════════════════════════════
+   NEWSLETTER + FOOTER
+   ════════════════════════════════════ */
+.newsletter{background:var(--bg-dark);border-top:1px solid var(--border-dark);padding:96px 0}
+.newsletter h2{font-family:var(--font-heading);font-size:clamp(28px,4vw,36px);font-weight:500;color:var(--text-white);margin-bottom:12px}
+.newsletter-sub{font-family:var(--font-body);font-size:15px;color:var(--text-muted);margin-bottom:32px;max-width:440px}
+.newsletter-form{display:flex;gap:12px;max-width:500px;flex-wrap:wrap}
+.newsletter-input{flex:1;min-width:240px;padding:13px 18px;border:1px solid rgba(255,255,255,0.18);border-radius:8px;background:transparent;color:var(--text-white);font-family:var(--font-body);font-size:14px}
+.newsletter-input::placeholder{color:var(--text-muted)}
+.newsletter-input:focus{outline:none;border-color:rgba(255,255,255,0.35)}
+
+.site-footer{background:var(--bg-dark);border-top:1px solid var(--border-dark);padding:64px 0 0;overflow:hidden}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-bottom:64px}
+.footer-col h4{font-family:var(--font-body);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-white);opacity:0.4;margin-bottom:20px}
+.footer-col a{display:block;font-family:var(--font-body);font-size:15px;color:var(--text-white);opacity:0.6;padding:5px 0;transition:opacity 180ms ease-out}
+.footer-col a:hover{opacity:1}
+.footer-bottom{border-top:1px solid var(--border-dark);padding:20px 0;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-body);font-size:12px;color:var(--text-muted)}
+.footer-socials{display:flex;gap:16px}
+.footer-socials a{opacity:0.5;transition:opacity 180ms ease-out}
+.footer-socials a:hover{opacity:1}
+
+/* Giant wordmark */
+.footer-wordmark{font-family:var(--font-heading);font-size:clamp(80px,15vw,200px);font-weight:700;color:rgba(255,255,255,0.05);line-height:0.85;padding:24px 0 0;white-space:nowrap;user-select:none;overflow:hidden;text-align:center}
+
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr;gap:32px}}
+</style>
+</head>
+<body>
+
+<!-- ═══ GLOBAL GRID LINES ═══ -->
+<div class="grid-lines" aria-hidden="true">
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<header class="navbar" role="banner">
+  <nav class="navbar-inner" aria-label="Main navigation">
+    <a href="#" class="navbar-logo" id="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      nexaflow
+    </a>
+    <button class="navbar-hamburger" id="nav-hamburger" type="button" aria-label="Open menu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<main id="main-content" role="main">
+<section class="hero" aria-label="Hero introduction">
+  <div class="hero-content">
+    <div class="hero-clients" aria-label="Trusted by">
+      <span>tna®</span>
+      <span>cigna healthcare</span>
+      <span>Anthem ✚♥</span>
+    </div>
+
+    <div class="hero-ticker" aria-hidden="true">
+      <div class="hero-ticker-item">AI Strategy</div>
+      <div class="hero-ticker-item">Custom Agents</div>
+      <div class="hero-ticker-item">Process Automation</div>
+      <div class="hero-ticker-item">Data Intelligence</div>
+    </div>
+
+    <h1>Power your<br>future with AI</h1>
+    <p>Deploy custom enterprise agents and automate complex workflows. Scale your intelligence with NexaFlow today.</p>
+    <button class="btn-outline" id="hero-cta" type="button">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" width="16" height="16"><path d="M8.372 1.349a.75.75 0 0 0-.744 0l-4.81 2.748L8 7.131l5.182-3.034zM14 5.357L8.75 8.43v6.005l4.872-2.784A.75.75 0 0 0 14 11zm-6.75 9.078V8.43L2 5.357V11c0 .27.144.518.378.651z"/></svg>
+      Build A Workflow
+    </button>
+  </div>
+
+  <div class="hero-tools">
+    <div class="hero-tool">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+    </div>
+    <div class="hero-tool">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div class="hero-tool">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+    <div class="hero-tool">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services section-pad" aria-label="Services">
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-card-icon">
+        <svg viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="1.2" aria-hidden="true" focusable="false">
+          <rect x="35" y="40" width="50" height="55" rx="4"/>
+          <rect x="48" y="28" width="24" height="20" rx="10"/>
+          <circle cx="60" cy="70" r="8"/>
+          <line x1="60" y1="70" x2="60" y2="82"/>
+        </svg>
+      </div>
+      <h3>Secure Guard</h3>
+      <p>Enterprise-grade security with end-to-end encryption protecting every data pipeline and AI workflow.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-icon">
+        <svg viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="1.2" aria-hidden="true" focusable="false">
+          <rect x="20" y="50" width="30" height="30" rx="3"/>
+          <rect x="70" y="50" width="30" height="30" rx="3"/>
+          <line x1="50" y1="65" x2="70" y2="65"/>
+          <circle cx="60" cy="65" r="5"/>
+          <circle cx="35" cy="42" r="4"/><circle cx="85" cy="42" r="4"/>
+        </svg>
+      </div>
+      <h3>Agent Build</h3>
+      <p>Design and deploy custom AI agents with our visual builder. Connect data sources and define behaviors.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-icon">
+        <svg viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="1.2" aria-hidden="true" focusable="false">
+          <circle cx="60" cy="62" r="28"/>
+          <path d="M60 38v24l16 8"/>
+          <circle cx="60" cy="62" r="4"/>
+          <path d="M44 46a24 24 0 0 1 32 0"/>
+        </svg>
+      </div>
+      <h3>Cloud Scale</h3>
+      <p>Auto-scaling infrastructure that adapts to demand. Process millions of operations without intervention.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-icon">
+        <svg viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="1.2" aria-hidden="true" focusable="false">
+          <rect x="30" y="35" width="60" height="14" rx="3"/>
+          <rect x="30" y="53" width="60" height="14" rx="3"/>
+          <rect x="30" y="71" width="60" height="14" rx="3"/>
+          <circle cx="42" cy="42" r="3" fill="white"/>
+          <circle cx="42" cy="60" r="3" fill="white"/>
+          <circle cx="42" cy="78" r="3" fill="white"/>
+        </svg>
+      </div>
+      <h3>Data Mining</h3>
+      <p>Extract insights from structured and unstructured datasets with adaptive neural mining algorithms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATISTICS ═══ -->
+<section class="statistics section-pad" aria-label="Statistics">
+  <div class="container">
+    <div class="section-label">// STATISTICS</div>
+    <p class="statistics-text reveal">Quantifiable impact across every deployment. We measure success by the speed and scale of your neural ops.</p>
+    <button class="btn-outline reveal" type="button">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" width="14" height="14"><path d="M8.372 1.349a.75.75 0 0 0-.744 0l-4.81 2.748L8 7.131l5.182-3.034zM14 5.357L8.75 8.43v6.005l4.872-2.784A.75.75 0 0 0 14 11zm-6.75 9.078V8.43L2 5.357V11c0 .27.144.518.378.651z"/></svg>
+      View Report
+    </button>
+    <div class="stats-row">
+      <div class="stat-item reveal">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Accuracy Rate</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">3x</div>
+        <div class="stat-label">Faster Deployment</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">40ms</div>
+        <div class="stat-label">Avg Latency</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Enterprise Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CASE STUDIES ═══ -->
+<section class="case-studies section-pad" aria-label="Case studies">
+  <div class="container">
+    <div class="section-label dark">// CASE STUDIES</div>
+    <h2 class="reveal">Proven neural solutions</h2>
+    <p class="case-studies-sub reveal">Measurable outcomes for global enterprises deploying intelligent agents at scale.</p>
+
+    <div class="case-row reveal" role="article">
+      <div><div class="case-thumb cigna">cigna</div></div>
+      <div class="case-date">// 2026</div>
+      <div class="case-info">
+        <h3>Claims Processing Overhaul</h3>
+        <p>Deployed NexaFlow agents to automate 78% of healthcare claims routing, reducing cycle time from 14 days to 48 hours.</p>
+      </div>
+      <div class="case-arrow">&gt;&gt;</div>
+    </div>
+
+    <div class="case-row reveal" role="article">
+      <div><div class="case-thumb aetna">aetna</div></div>
+      <div class="case-date">// 2025</div>
+      <div class="case-info">
+        <h3>Predictive Risk Modeling</h3>
+        <p>Built a real-time risk scoring pipeline processing 2M+ records daily with 96.3% prediction accuracy.</p>
+      </div>
+      <div class="case-arrow">&gt;&gt;</div>
+    </div>
+
+    <div class="case-row reveal" role="article">
+      <div><div class="case-thumb anthem">Anthem</div></div>
+      <div class="case-date">// 2025</div>
+      <div class="case-info">
+        <h3>Member Engagement Engine</h3>
+        <p>AI-driven engagement workflows increased member retention by 34% through personalized outreach agents.</p>
+      </div>
+      <div class="case-arrow">&gt;&gt;</div>
+    </div>
+
+    <div class="case-more">
+      <button class="btn-outline btn-outline--dark reveal" type="button">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" width="14" height="14"><path d="M8.372 1.349a.75.75 0 0 0-.744 0l-4.81 2.748L8 7.131l5.182-3.034zM14 5.357L8.75 8.43v6.005l4.872-2.784A.75.75 0 0 0 14 11zm-6.75 9.078V8.43L2 5.357V11c0 .27.144.518.378.651z"/></svg>
+        More Projects
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCT DEMO ═══ -->
+<section class="product-demo section-pad" aria-label="Product demo">
+  <div class="container">
+    <div class="section-label">// PRODUCT</div>
+    <h2 class="reveal">Build logic at scale</h2>
+    <p class="product-demo-sub reveal">Design, deploy, and manage sophisticated AI workflows with an intuitive visual canvas and autonomous execution engine.</p>
+
+    <div class="demo-layout">
+      <div class="demo-sidebar reveal">
+        <div class="demo-tabs">
+          <div class="demo-tab active">AI AGENT</div>
+          <div class="demo-tab">AI CHAT</div>
+        </div>
+        <div class="demo-icon-grid">
+          <div class="demo-icon-cell">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z"/><path d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z"/></svg>
+          </div>
+          <div class="demo-icon-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 0 1 5.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+          </div>
+          <div class="demo-icon-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+          </div>
+          <div class="demo-icon-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
+          </div>
+          <div class="demo-icon-cell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+          </div>
+          <div class="demo-icon-cell">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+        <input class="demo-input" type="text" value="Ask Daemon AI anything..." readonly aria-label="AI prompt input">
+      </div>
+      <div class="demo-sphere-wrap reveal">
+        <div class="demo-sphere">
+          <svg viewBox="0 0 300 300" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.6" aria-hidden="true" focusable="false">
+            <circle cx="150" cy="150" r="120"/>
+            <ellipse cx="150" cy="150" rx="120" ry="40"/>
+            <ellipse cx="150" cy="150" rx="120" ry="80"/>
+            <ellipse cx="150" cy="150" rx="40" ry="120"/>
+            <ellipse cx="150" cy="150" rx="80" ry="120"/>
+            <ellipse cx="150" cy="150" rx="120" ry="40" transform="rotate(60 150 150)"/>
+            <ellipse cx="150" cy="150" rx="120" ry="40" transform="rotate(120 150 150)"/>
+            <line x1="30" y1="150" x2="270" y2="150" stroke-opacity="0.2"/>
+            <line x1="150" y1="30" x2="150" y2="270" stroke-opacity="0.2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-features">
+      <div class="demo-feature reveal">
+        <div class="demo-feature-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="3"/><line x1="8" y1="20" x2="40" y2="20"/><line x1="20" y1="20" x2="20" y2="40"/><circle cx="14" cy="14" r="2" fill="white"/><circle cx="20" cy="14" r="2" fill="white"/></svg>
+        </div>
+        <h4>Infinite Visual Canvas</h4>
+        <p>Drag-and-drop workflow builder with unlimited canvas space and real-time collaboration.</p>
+      </div>
+      <div class="demo-feature reveal">
+        <div class="demo-feature-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1" aria-hidden="true" focusable="false"><polygon points="24 6 42 16 42 32 24 42 6 32 6 16"/><line x1="24" y1="6" x2="24" y2="42"/><line x1="6" y1="16" x2="42" y2="32"/><line x1="42" y1="16" x2="6" y2="32"/></svg>
+        </div>
+        <h4>Autonomous Execution</h4>
+        <p>Self-healing pipelines that detect failures, retry intelligently, and escalate only when needed.</p>
+      </div>
+      <div class="demo-feature reveal">
+        <div class="demo-feature-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1" aria-hidden="true" focusable="false"><rect x="10" y="10" width="28" height="28" rx="4"/><rect x="16" y="16" width="16" height="16" rx="2"/><line x1="24" y1="6" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="42"/><line x1="6" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="42" y2="24"/></svg>
+        </div>
+        <h4>End-to-End Encryption</h4>
+        <p>Zero-trust architecture with AES-256 encryption at rest and TLS 1.3 in transit.</p>
+      </div>
+      <div class="demo-feature reveal">
+        <div class="demo-feature-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="1" aria-hidden="true" focusable="false"><rect x="8" y="26" width="12" height="14" rx="2"/><rect x="18" y="18" width="12" height="22" rx="2"/><rect x="28" y="12" width="12" height="28" rx="2"/><path d="M14 22l10-8 10 4" stroke-width="1.5"/></svg>
+        </div>
+        <h4>Production-Ready Stack</h4>
+        <p>Battle-tested infrastructure serving 500+ enterprises with 99.99% uptime guarantee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BUILT FOR THE LONG TERM ═══ -->
+<section class="long-term" aria-label="Built for the long term">
+  <div class="long-term-canvas-wrap">
+    <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  </div>
+  <div class="long-term-content">
+    <div class="section-label dark">// PHILOSOPHY</div>
+    <h2 class="reveal">Built for the long term</h2>
+    <p class="reveal">We engineer systems that compound in value. Every architecture decision prioritizes durability, scalability, and maintainability over short-term velocity.</p>
+    <div class="lt-features">
+      <div class="lt-feature reveal">
+        <div class="lt-feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="lt-feature-text">
+          <h4>Prime Logic</h4>
+          <p>Core reasoning engine with deterministic outputs, explainable AI chains, and verifiable decision trees.</p>
+        </div>
+      </div>
+      <div class="lt-feature reveal">
+        <div class="lt-feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 5v-.5M12 19.5V19M18.36 5.64l-.35.35M6 18l-.35.35M19.5 12H19M5.5 12H5M18.36 18.36l-.35-.35M6 6l-.35-.35"/></svg>
+        </div>
+        <div class="lt-feature-text">
+          <h4>Total Clarity</h4>
+          <p>Full observability into every agent decision. Trace data lineage, audit trails, and model confidence scores.</p>
+        </div>
+      </div>
+      <div class="lt-feature reveal">
+        <div class="lt-feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="lt-feature-text">
+          <h4>Fast Cycles</h4>
+          <p>Iterate at machine speed. Hot-swap agents, A/B test workflows, and roll back deployments in seconds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INTEGRATIONS ═══ -->
+<section class="integrations section-pad" aria-label="Integrations">
+  <div class="container">
+    <div class="section-label">// INTEGRATIONS</div>
+    <p class="integrations-text reveal">NexaFlow bridges the gap between your data and your tools. Deploy agents that live where you work, from Slack to GitHub and beyond.</p>
+    <div class="integrations-grid reveal">
+      <div class="int-cell">A\</div>
+      <div class="int-cell">aws</div>
+      <div class="int-cell">▦</div>
+      <div class="int-cell">⚡</div>
+      <div class="int-cell">✳</div>
+      <div class="int-cell">●●</div>
+      <div class="int-cell">✦</div>
+      <div class="int-cell">🧠</div>
+      <div class="int-cell">∞</div>
+      <div class="int-cell">✲</div>
+      <div class="int-cell">▓▓</div>
+      <div class="int-cell">v0</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BENTO / ACCORDION ═══ -->
+<section class="bento-section section-pad" id="features" aria-label="Platform features">
+  <div class="container">
+    <div class="section-label">// PLATFORM FEATURES</div>
+    <h2 class="reveal">Core capabilities</h2>
+
+    <div class="bento-grid" id="bento-container" data-active-index="">
+      <div class="bento-card" data-index="0">
+        <div class="bento-card-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z"/><path d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z"/></svg>
+        </div>
+        <h3>AI Analytics</h3>
+        <p>Real-time dashboards powered by machine learning. Uncover patterns and predict trends with confidence.</p>
+      </div>
+      <div class="bento-card" data-index="1">
+        <div class="bento-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 0 1 5.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+        </div>
+        <h3>Growth Engine</h3>
+        <p>AI-optimized growth strategies that adapt in real-time. Identify opportunities and accelerate revenue.</p>
+      </div>
+      <div class="bento-card" data-index="2">
+        <div class="bento-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+        </div>
+        <h3>Workflow Sync</h3>
+        <p>Bi-directional sync across all your workflows. Changes propagate instantly across your entire stack.</p>
+      </div>
+      <div class="bento-card" data-index="3">
+        <div class="bento-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
+        </div>
+        <h3>Integrations</h3>
+        <p>Connect your entire tech stack in minutes. 200+ native integrations with every tool you rely on.</p>
+      </div>
+      <div class="bento-card" data-index="4">
+        <div class="bento-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+        </div>
+        <h3>Automation</h3>
+        <p>Eliminate repetitive tasks with intelligent pipelines. Define triggers, set actions, let AI handle the rest.</p>
+      </div>
+      <div class="bento-card" data-index="5">
+        <div class="bento-card-icon">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.372 1.349a.75.75 0 0 0-.744 0l-4.81 2.748L8 7.131l5.182-3.034zM14 5.357L8.75 8.43v6.005l4.872-2.784A.75.75 0 0 0 14 11zm-6.75 9.078V8.43L2 5.357V11c0 .27.144.518.378.651z"/></svg>
+        </div>
+        <h3>3D Data Models</h3>
+        <p>Visualize complex data in immersive 3D. Explore multi-dimensional datasets like never before.</p>
+      </div>
+    </div>
+
+    <!-- Accordion (mobile) -->
+    <div class="accordion" id="accordion-container">
+      <div class="accordion-item" data-index="0">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span class="accordion-header-left">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z"/><path d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z"/></svg>
+            AI Analytics
+          </span>
+          <span class="accordion-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
+        </button>
+        <div class="accordion-body"><div class="accordion-body-inner">Real-time dashboards powered by machine learning. Uncover patterns and predict trends with confidence.</div></div>
+      </div>
+      <div class="accordion-item" data-index="1">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span class="accordion-header-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 0 1 5.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+            Growth Engine
+          </span>
+          <span class="accordion-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
+        </button>
+        <div class="accordion-body"><div class="accordion-body-inner">AI-optimized growth strategies that adapt in real-time. Identify opportunities and accelerate revenue.</div></div>
+      </div>
+      <div class="accordion-item" data-index="2">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span class="accordion-header-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+            Workflow Sync
+          </span>
+          <span class="accordion-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
+        </button>
+        <div class="accordion-body"><div class="accordion-body-inner">Bi-directional sync across all your workflows. Changes propagate instantly across your entire stack.</div></div>
+      </div>
+      <div class="accordion-item" data-index="3">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span class="accordion-header-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
+            Integrations
+          </span>
+          <span class="accordion-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
+        </button>
+        <div class="accordion-body"><div class="accordion-body-inner">Connect your entire tech stack in minutes. 200+ native integrations with every tool you rely on.</div></div>
+      </div>
+      <div class="accordion-item" data-index="4">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span class="accordion-header-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            Automation
+          </span>
+          <span class="accordion-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
+        </button>
+        <div class="accordion-body"><div class="accordion-body-inner">Eliminate repetitive tasks with intelligent pipelines. Define triggers, set actions, let AI handle the rest.</div></div>
+      </div>
+      <div class="accordion-item" data-index="5">
+        <button class="accordion-header" type="button" aria-expanded="false">
+          <span class="accordion-header-left">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.372 1.349a.75.75 0 0 0-.744 0l-4.81 2.748L8 7.131l5.182-3.034zM14 5.357L8.75 8.43v6.005l4.872-2.784A.75.75 0 0 0 14 11zm-6.75 9.078V8.43L2 5.357V11c0 .27.144.518.378.651z"/></svg>
+            3D Data Models
+          </span>
+          <span class="accordion-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
+        </button>
+        <div class="accordion-body"><div class="accordion-body-inner">Visualize complex data in immersive 3D. Explore multi-dimensional datasets like never before.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="pricing section-pad" id="pricing" aria-label="Pricing">
+  <div class="container">
+    <div class="section-label">// PRICING</div>
+    <h2 class="reveal">Transparent pricing for every stage</h2>
+
+    <div class="pricing-controls reveal">
+      <div class="billing-toggle" role="radiogroup" aria-label="Billing cycle">
+        <button class="billing-btn active" data-cycle="monthly" type="button" role="radio" aria-checked="true">Monthly</button>
+        <button class="billing-btn" data-cycle="annual" type="button" role="radio" aria-checked="false">Annual <span class="save-badge">(Save 20%)</span></button>
+      </div>
+      <select class="currency-select" id="currency-select" aria-label="Select currency">
+        <option value="USD">USD $</option>
+        <option value="EUR">EUR €</option>
+        <option value="INR">INR ₹</option>
+      </select>
+    </div>
+
+    <div class="pricing-grid" id="pricing-grid" role="list">
+      <article class="pricing-card reveal" role="listitem" id="pricing-starter">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-amount">
+          <span class="pricing-symbol" data-symbol>$</span>
+          <span class="price-val" data-price>29.00</span>
+        </div>
+        <div class="pricing-period">/mo</div>
+        <ul class="pricing-features">
+          <li>5 AI Models</li>
+          <li>10,000 API Calls/mo</li>
+          <li>Basic Analytics</li>
+          <li>Email Support</li>
+          <li>Single Workspace</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-outline" type="button">Get Started</button>
+      </article>
+
+      <article class="pricing-card featured reveal" role="listitem" id="pricing-pro">
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-amount">
+          <span class="pricing-symbol" data-symbol>$</span>
+          <span class="price-val" data-price>79.00</span>
+        </div>
+        <div class="pricing-period">/mo</div>
+        <ul class="pricing-features">
+          <li>25 AI Models</li>
+          <li>100,000 API Calls/mo</li>
+          <li>Advanced Analytics</li>
+          <li>Priority Support</li>
+          <li>10 Workspaces</li>
+          <li>Custom Integrations</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-primary" type="button">Get Started</button>
+      </article>
+
+      <article class="pricing-card reveal" role="listitem" id="pricing-enterprise">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-amount">
+          <span class="pricing-symbol" data-symbol>$</span>
+          <span class="price-val" data-price>199.00</span>
+        </div>
+        <div class="pricing-period">/mo</div>
+        <ul class="pricing-features">
+          <li>Unlimited AI Models</li>
+          <li>Unlimited API Calls</li>
+          <li>Enterprise Analytics</li>
+          <li>Dedicated Support</li>
+          <li>Unlimited Workspaces</li>
+          <li>SSO &amp; SAML</li>
+          <li>Custom SLA</li>
+        </ul>
+        <button class="pricing-cta pricing-cta-outline" type="button">Contact Sales</button>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section class="newsletter" aria-label="Newsletter signup">
+  <div class="container">
+    <h2 class="reveal">Stay ahead of AI systems</h2>
+    <p class="newsletter-sub reveal">Weekly insights on automation, AI workflows, and real builds from the NexaFlow engineering team.</p>
+    <form class="newsletter-form reveal" onsubmit="event.preventDefault()">
+      <input class="newsletter-input" type="email" placeholder="you@company.com" aria-label="Email address" required>
+      <button class="btn-outline" type="submit">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" width="14" height="14"><path d="M8.372 1.349a.75.75 0 0 0-.744 0l-4.81 2.748L8 7.131l5.182-3.034zM14 5.357L8.75 8.43v6.005l4.872-2.784A.75.75 0 0 0 14 11zm-6.75 9.078V8.43L2 5.357V11c0 .27.144.518.378.651z"/></svg>
+        Subscribe
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#features">Platform Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#">Documentation</a>
+        <a href="#">API Reference</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Press Kit</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Security</a>
+        <a href="#">GDPR</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 NexaFlow AI. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="GitHub">GH</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-wordmark" aria-hidden="true">nexaflow</div>
+</footer>
+
+<script>
+/* ════════════════════════════════════
+   PRICING ENGINE — ISOLATED DOM UPDATES
+   ════════════════════════════════════ */
+(function() {
+  const PRICING = {
+    base: { starter: 29, pro: 79, enterprise: 199 },
+    tariff: { USD: 1, EUR: 0.92, INR: 83.5 },
+    annual: 0.8
+  };
+  const SYMBOLS = { USD: '$', EUR: '€', INR: '₹' };
+  const TIERS = ['starter', 'pro', 'enterprise'];
+  let currentCycle = 'monthly';
+  let currentCurrency = 'USD';
+
+  const priceEls = document.querySelectorAll('[data-price]');
+  const symbolEls = document.querySelectorAll('[data-symbol]');
+  const billingBtns = document.querySelectorAll('.billing-btn');
+  const currencySelect = document.getElementById('currency-select');
+
+  function computePrice(tier) {
+    let price = PRICING.base[tier] * PRICING.tariff[currentCurrency];
+    if (currentCycle === 'annual') price *= PRICING.annual;
+    return price;
+  }
+
+  function formatPrice(price) {
+    if (currentCurrency === 'INR') {
+      return Math.round(price).toLocaleString('en-IN');
+    }
+    return price.toFixed(2);
+  }
+
+  function updatePrices() {
+    const sym = SYMBOLS[currentCurrency];
+    TIERS.forEach(function(tier, i) {
+      var price = computePrice(tier);
+      priceEls[i].textContent = formatPrice(price);
+      symbolEls[i].textContent = sym;
+    });
+  }
+
+  billingBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      currentCycle = btn.dataset.cycle;
+      billingBtns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-checked', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-checked', 'true');
+      updatePrices();
+    });
+  });
+
+  currencySelect.addEventListener('change', function() {
+    currentCurrency = currencySelect.value;
+    updatePrices();
+  });
+
+  updatePrices();
+})();
+
+/* ════════════════════════════════════
+   BENTO HOVER TRACKING + ACCORDION + RESIZE BRIDGE
+   ════════════════════════════════════ */
+(function() {
+  var activeIndex = null;
+  var bentoContainer = document.getElementById('bento-container');
+  var bentoCards = document.querySelectorAll('.bento-card');
+  var accordionItems = document.querySelectorAll('.accordion-item');
+  var prevWidth = document.body.clientWidth;
+
+  bentoCards.forEach(function(card, i) {
+    card.addEventListener('mouseenter', function() {
+      activeIndex = i;
+      bentoContainer.setAttribute('data-active-index', i);
+    });
+  });
+
+  /* Accordion click */
+  accordionItems.forEach(function(item) {
+    var header = item.querySelector('.accordion-header');
+    header.addEventListener('click', function() {
+      var isOpen = item.classList.contains('open');
+      accordionItems.forEach(function(el) {
+        el.classList.remove('open');
+        el.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        header.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ResizeObserver bridge */
+  var ro = new ResizeObserver(function(entries) {
+    var currentWidth = entries[0].contentRect.width;
+    if (prevWidth >= 768 && currentWidth < 768 && activeIndex !== null) {
+      accordionItems.forEach(function(el) { el.classList.remove('open'); });
+      if (accordionItems[activeIndex]) {
+        accordionItems[activeIndex].classList.add('open');
+        accordionItems[activeIndex].querySelector('.accordion-header').setAttribute('aria-expanded', 'true');
+      }
+    }
+    prevWidth = currentWidth;
+  });
+  ro.observe(document.body);
+})();
+
+/* ════════════════════════════════════
+   SCROLL REVEAL — IntersectionObserver
+   ════════════════════════════════════ */
+(function() {
+  var reveals = document.querySelectorAll('.reveal');
+  if (!reveals.length) return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -80px 0px' });
+  reveals.forEach(function(el) { observer.observe(el); });
+})();
+
+/* ════════════════════════════════════
+   MATRIX RAIN — Canvas + rAF + Page Visibility
+   ════════════════════════════════════ */
+(function() {
+  var canvas = document.getElementById('matrix-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノ'.split('');
+  var columns, drops;
+  var fontSize = 14;
+  var paused = false;
+
+  function resize() {
+    var rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+    columns = Math.floor(canvas.width / fontSize);
+    drops = new Array(columns).fill(1);
+  }
+
+  function draw() {
+    if (paused) { requestAnimationFrame(draw); return; }
+    ctx.fillStyle = 'rgba(10, 10, 10, 0.06)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < columns; i++) {
+      var char = chars[Math.floor(Math.random() * chars.length)];
+      var alpha = 0.15 + Math.random() * 0.45;
+      ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha + ')';
+      ctx.font = fontSize + 'px JetBrains Mono, monospace';
+      ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', function() {
+    paused = document.hidden;
+  });
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
